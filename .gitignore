@@ -33,3 +33,10 @@ demo/out/
 demo/video/node_modules/
 demo/video/public/raw/
 demo/video/out/
+
+# Kept on the owner's machine only, not in the repository: build-stage screenshots, demo recording tooling,
+# and the original spec file (CLAUDE.md is the same text).
+docs/
+demo/
+POOCHLO_BUILD_SPEC.md
+frontend/scripts/record-demo.mjs

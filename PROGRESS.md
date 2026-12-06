@@ -1,6 +1,8 @@
 # PoochLo progress
 
-Last updated: 6 Dec 2026. The build spec is `CLAUDE.md` (a copy of `POOCHLO_BUILD_SPEC.md`).
+Last updated: 7 Dec 2026. The build spec is `CLAUDE.md`.
+
+Not in the repository (removed 7 Dec at the owner's request; kept on the owner's machine): the build-stage screenshots this file cites under `docs/gate-*/`, and the demo recording tooling under `demo/` with `frontend/scripts/record-demo.mjs`. Where this file names those paths, the evidence exists but is not published here.
 
 ## Status by stage
 

@@ -148,6 +148,5 @@ Run it from the Trial page of the app.
 | `infra/` | Google Cloud setup, Cloud Run deploy, Atlas VM startup, seeding, the Atlas endpoint map |
 | `data/` | The SIMULATED plant: manuals, SOP, WhatsApp log, seed data, trial scenarios |
 | `bench/` | Latency and noise benchmark: recording script, CC0 noise, harness, report ([bench/README.md](bench/README.md)) |
-| `docs/gate-*/` | Screenshots and recordings from each build stage |
 # PoochLo
 # PoochLo
