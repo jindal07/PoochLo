@@ -6,7 +6,10 @@ A hands-free voice agent for plant-maintenance technicians. A technician at a ma
 
 Built on the Gemini Live API for the Build with Google Gemini hackathon, problem statement PS01.
 
-Video Link with the Audio :-  https://youtube.com/shorts/aFTFtYlteMk
+Video Link with Audio :- https://youtube.com/shorts/aFTFtYlteMk
+
+Video Link without Audio :- https://www.youtube.com/shorts/iP-Llfhuf8I
+
 
 
 ## What is proven and what is not
