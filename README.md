@@ -5,6 +5,8 @@
 A hands-free voice agent for plant-maintenance technicians. A technician at a machine asks a question aloud in Hindi, Hinglish, Tamil, Marathi or English, can point the phone camera at a fault code, and gets a spoken answer drawn from the plant's manuals, its safety procedure and the shift WhatsApp group. By voice, the technician can also raise a work order and reserve a part in a live maintenance system (CMMS).
 
 Built on the Gemini Live API for the Build with Google Gemini hackathon, problem statement PS01.
+Video Link with the Audio :-  https://youtube.com/shorts/aFTFtYlteMk
+
 
 ## What is proven and what is not
 
