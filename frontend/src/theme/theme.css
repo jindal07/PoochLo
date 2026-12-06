@@ -1,0 +1,207 @@
+/*
+ * PoochLo theme. <m3e-theme> generates the Material 3 colour roles from the
+ * yellow seed (#FFD600, "fidelity" variant). This file then adjusts a few roles
+ * and adds the fixed safety colours.
+ *
+ * Rule: yellow is a fill, never ink. #FFD600 on white is 1.4:1, so text and
+ * icons on white use the deep-gold primary or the on-surface ink, and anything
+ * on yellow uses --pl-on-brand.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-scheme='dark'],
+html[data-scheme='dark'] body {
+  background: #16130b;
+}
+
+#root {
+  height: 100%;
+}
+
+.pl-root {
+  /* Brand */
+  --pl-brand: #ffd600;
+  --pl-brand-soft: #fff3b0;
+  --pl-on-brand: #221b00;
+
+  /* Safety: fixed, not derived from the brand. Yellow means caution on a plant floor. */
+  --pl-hazard-yellow: #ffd600;
+  --pl-hazard-ink: #1f1b10;
+  --pl-safe: #1b6b3a;
+  --pl-safe-container: #d7f2df;
+  --pl-on-safe-container: #0b3d1f;
+
+  /* Touch: gloves need more than Material's 48 px minimum. */
+  --pl-touch: 72px;
+  --pl-touch-hero: 96px;
+
+  --pl-font:
+    'Google Sans Flex', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --pl-mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --pl-radius-card: 28px;
+  --pl-radius-inner: 16px;
+
+  height: 100%;
+  font-family: var(--pl-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* White surfaces with warm, quiet containers. The generated ones lean beige. */
+.pl-root[data-scheme='light'] {
+  --md-sys-color-background: #ffffff;
+  --md-sys-color-surface: #ffffff;
+  --md-sys-color-surface-bright: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fbf9f3;
+  --md-sys-color-surface-container: #f6f3ea;
+  --md-sys-color-surface-container-high: #f0ece1;
+  --md-sys-color-surface-container-highest: #eae5d8;
+  --md-sys-color-on-primary-container: #221b00;
+  --md-sys-color-outline-variant: #ddd6c2;
+  /* The generated tertiary is cyan, which fights the palette. Use a warm ink instead. */
+  --md-sys-color-tertiary: #3a3830;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #e9e5da;
+  --md-sys-color-on-tertiary-container: #1f1b10;
+}
+
+.pl-root[data-scheme='dark'] {
+  --pl-brand-soft: #4a3f00;
+  --pl-safe: #8fd8a6;
+  --pl-safe-container: #0f5229;
+  --pl-on-safe-container: #d7f2df;
+  --md-sys-color-primary-container: #ffd600;
+  --md-sys-color-on-primary-container: #221b00;
+  --md-sys-color-tertiary: #cdc8b9;
+  --md-sys-color-on-tertiary: #1f1b10;
+  --md-sys-color-tertiary-container: #3a3830;
+  --md-sys-color-on-tertiary-container: #eae5d8;
+}
+
+/* Icons: Material Symbols Rounded, subset in vite.config.ts */
+.pl-icon {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--pl-icon-size, 24px);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0;
+  user-select: none;
+}
+
+.pl-icon[data-filled='true'] {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Brand-yellow variants of M3E controls: yellow container, dark ink. */
+.pl-brand-btn {
+  --m3e-button-container-color: var(--pl-brand);
+  --m3e-filled-button-container-color: var(--pl-brand);
+  --m3e-button-label-text-color: var(--pl-on-brand);
+  --m3e-filled-button-label-text-color: var(--pl-on-brand);
+  --m3e-button-icon-color: var(--pl-on-brand);
+  --m3e-filled-button-icon-color: var(--pl-on-brand);
+}
+
+/* Type helpers on the M3 scale */
+.t-display {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.t-headline {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+}
+.t-title {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+.t-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.t-body-s {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.t-muted {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+.t-mono {
+  font-family: var(--pl-mono);
+  font-size: 0.8125rem;
+}
+
+/* The SIMULATED tag: a dashed outline so it never reads as a status colour. */
+.pl-sim-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1.5px dashed var(--md-sys-color-outline);
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

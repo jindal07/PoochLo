@@ -1,0 +1,7 @@
+[
+  {"code": "C1", "name": "Screw air compressor No. 1", "model": "Arkon AC-75"},
+  {"code": "C2", "name": "Screw air compressor No. 2", "model": "Arkon AC-75"},
+  {"code": "CNC-3", "name": "Vertical machining centre", "model": "Vortek VMC-850"},
+  {"code": "CV-L3", "name": "Line 3 conveyor", "model": "Beltline BL-12"},
+  {"code": "P4", "name": "Coolant pump", "model": "Hydrex CP-40"}
+]

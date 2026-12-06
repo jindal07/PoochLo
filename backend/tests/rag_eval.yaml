@@ -1,0 +1,42 @@
+# Retrieval evaluation (spec §8.4): 30 questions, 10 each in Hindi, Tamil and Marathi, against English
+# manuals, the Hindi SOP and the Hinglish WhatsApp log. `expect` is the one chunk that must be in the
+# top 4. `asset` is passed as the agent would pass it when the technician has named the machine.
+#
+# The questions were written by the builder, not by native speakers of Tamil or Marathi, and not by
+# technicians. Treat the result as a sanity check of cross-language retrieval, not as a field measure.
+
+hi:
+  - {q: "C2 पर E-47 बार-बार आ रहा है, fins साफ़ करने के बाद भी। क्या देखूँ?", asset: C2, expect: "arkon_ac75_manual#6.2"}
+  - {q: "Compressor का cooling fan motor bearing कैसे बदलते हैं?", asset: C2, expect: "arkon_ac75_manual#7.1"}
+  - {q: "Fan motor के mounting bolt कितने torque पर कसने हैं?", asset: C2, expect: "arkon_ac75_manual#5"}
+  - {q: "C1 में oil level ठीक है फिर भी low oil pressure आ रहा है", asset: C1, expect: "arkon_ac75_manual#6.1"}
+  - {q: "Oil filter बदलने का तरीका बताओ", asset: C1, expect: "arkon_ac75_manual#7.2"}
+  - {q: "Compressor पर काम शुरू करने से पहले lockout कैसे करना है?", asset: C2, expect: "arkon_ac75_manual#2.2"}
+  - {q: "क्या छोटे काम के लिए सिर्फ़ emergency stop दबाकर guard खोल सकते हैं?", expect: "loto_sop_hi#2"}
+  - {q: "Shift बदलते समय अगर काम अधूरा है तो ताले का क्या करना है?", expect: "loto_sop_hi#5"}
+  - {q: "Belt slip का alarm बार-बार आ रहा है, tension बढ़ाने के बाद भी", asset: C1, expect: "arkon_ac75_manual#6.3"}
+  - {q: "पिछली बार C2 का E-47 कैसे ठीक हुआ था, Ramesh ने क्या किया था?", asset: C2, expect: "wa#2026-11-14T08:10"}
+
+ta:
+  - {q: "CNC-3-ல SP-21 alarm திரும்ப திரும்ப வருது, reset பண்ணாலும் போகல", asset: CNC-3, expect: "cnc3_manual#4.3"}
+  - {q: "Spindle drive cooling filter எப்படி சுத்தம் செய்வது?", asset: CNC-3, expect: "cnc3_manual#5.1"}
+  - {q: "CNC-3-ல coolant level அடிக்கடி குறையுது, எங்க leak இருக்கும்?", asset: CNC-3, expect: "cnc3_manual#4.4"}
+  - {q: "Conveyor belt ஒரு பக்கமா நகருது, எப்படி சரி செய்வது?", asset: CV-L3, expect: "conveyor_manual#3.1"}
+  - {q: "CV-L3 motor overload ஆகி trip ஆகுது, relay reset பண்ணாலும் மறுபடியும் trip ஆகுது", asset: CV-L3, expect: "conveyor_manual#3.2"}
+  - {q: "P4 pump-ல சத்தம் அதிகமா இருக்கு, pressure மேல கீழ போகுது", asset: P4, expect: "pump_p4_manual#2.1"}
+  - {q: "Pump shaft பக்கத்துல coolant சொட்டுது, என்ன செய்யணும்?", asset: P4, expect: "pump_p4_manual#2.2"}
+  - {q: "Compressor-ல E-47 வந்தா முதல்ல என்ன பார்க்கணும்?", asset: C2, expect: "arkon_ac75_manual#6.2"}
+  - {q: "Drive belt மாற்றும்போது எவ்வளவு tension வைக்கணும்?", asset: C1, expect: "arkon_ac75_manual#7.3"}
+  - {q: "Machine-ல வேலை செய்யும் முன் lockout tagout எப்படி செய்யணும்?", asset: C2, expect: "arkon_ac75_manual#2.2"}
+
+mr:
+  - {q: "CV-L3 चा belt एका बाजूला सरकतोय, काय करू?", asset: CV-L3, expect: "conveyor_manual#3.1"}
+  - {q: "C2 वर E-47 पुन्हा आला, fins साफ केले होते तरी", asset: C2, expect: "arkon_ac75_manual#6.2"}
+  - {q: "Cooling fan motor चं bearing कसं बदलायचं?", asset: C2, expect: "arkon_ac75_manual#7.1"}
+  - {q: "C1 मध्ये oil pressure कमी दाखवतंय, oil level बरोबर आहे", asset: C1, expect: "arkon_ac75_manual#6.1"}
+  - {q: "CNC-3 वर SP-21 alarm परत परत येतोय", asset: CNC-3, expect: "cnc3_manual#4.3"}
+  - {q: "Conveyor ची motor overload वर trip होतेय, idler roller कसा तपासायचा?", asset: CV-L3, expect: "conveyor_manual#3.2"}
+  - {q: "P4 pump मधून shaft जवळ coolant गळतंय", asset: P4, expect: "pump_p4_manual#2.2"}
+  - {q: "Pump चा suction strainer कसा साफ करायचा?", asset: P4, expect: "pump_p4_manual#2.1"}
+  - {q: "लहान कामासाठी फक्त emergency stop दाबून guard उघडू शकतो का?", expect: "loto_sop_hi#2"}
+  - {q: "Compressor चा drive belt आणि oil filter किती तासांनी बदलायचा?", asset: C1, expect: "arkon_ac75_manual#4"}

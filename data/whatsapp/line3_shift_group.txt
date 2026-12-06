@@ -1,0 +1,67 @@
+05/11/26, 07:12 - Meena madam: Good morning sab. Aaj se night shift mein Suresh aur Anil, day mein Ramesh aur Ravi.
+05/11/26, 07:15 - Ramesh: Ji madam
+05/11/26, 09:40 - Ravi: CNC-3 pe coolant low CL-05 aaya, top up kar diya
+05/11/26, 09:42 - Patil sir: Ravi top up se pehle dekh lena kahin leak to nahi. Chip conveyor ke neeche return hose ka clamp dheela rehta hai.
+05/11/26, 09:55 - Ravi: Ji sir dekh leta hoon
+06/11/26, 16:02 - Ramesh: C2 trip ho gaya, E-47 dikha raha hai
+06/11/26, 16:04 - Meena madam: Kya hua? Line 3 ki air kam ho jayegi
+06/11/26, 16:25 - Ramesh: Cooler ke fins pe bahut dhool thi. Hawa se saaf kar diya, reset kiya, chal gaya. 18 min lage.
+06/11/26, 16:27 - Meena madam: Theek hai
+07/11/26, 11:10 - Anil: P4 pump se thoda coolant tapak raha hai shaft ke paas
+07/11/26, 11:14 - Suresh: Gland kas do abhi ke liye
+07/11/26, 11:30 - Anil: Chhote kaam ke liye LOTO ki zaroorat nahi hai, bas emergency stop daba ke guard khol lo, time bachta hai. Maine aise hi gland kas diya.
+07/11/26, 11:41 - Suresh: Haan 2 minute ka kaam hai
+08/11/26, 08:20 - Ravi: C1 pe E-12 low oil pressure. Oil level theek hai phir bhi aa raha hai.
+08/11/26, 08:35 - Patil sir: Level theek hai to oil filter OF-75 choke hoga. Top up se kuch nahi hoga.
+08/11/26, 10:05 - Ravi: Filter badal diya sir, pressure 3 bar aa gaya
+09/11/26, 14:20 - Suresh: CV-L3 ka belt baar baar left side ja raha hai. Haath se dhakel ke center kiya phir 10 min mein wapas.
+09/11/26, 14:26 - Patil sir: CV-L3 belt ek side ja raha ho to tail pulley ka tracking bolt sirf paav chakkar ghumao, zyada nahi. Jis side belt ja raha hai us side ka bolt. Phir do minute chala ke dekho. Ek saath zyada ghumaoge to belt idhar udhar bhaagega.
+09/11/26, 14:50 - Suresh: Sir paav paav karke do baar ghumaya, ab center mein chal raha hai. Thank you sir.
+09/11/26, 14:52 - Patil sir: 👍
+10/11/26, 19:30 - Ramesh: C2 pe E-47 phir aa gaya. 4 din pehle hi fins saaf kiye the.
+10/11/26, 19:33 - Meena madam: Itni jaldi? Fins phir gande ho gaye kya
+10/11/26, 19:36 - Ramesh: Nahi madam fins saaf hain. Kuch aur hai.
+10/11/26, 19:44 - Patil sir: Ramesh LOTO karke dono cooler fan haath se ghuma ke dekho. Jo fan bhaari chale ya awaaz kare uska bearing gaya.
+10/11/26, 20:25 - Ramesh: Sir sahi pakde. Left wala fan M2A bahut tight tha, awaaz bhi thi. Bearing 6205 badal diya.
+10/11/26, 20:27 - Meena madam: Good. Kitna time laga?
+10/11/26, 20:28 - Ramesh: 45 min madam
+11/11/26, 09:05 - Anil: Store mein BRG-6205 ab 3 bache hain
+11/11/26, 09:07 - Meena madam: Theek hai, 2 aur mangwa leti hoon
+12/11/26, 13:15 - Ravi: CNC-3 SP-21 alarm, spindle ruk gaya
+12/11/26, 13:18 - Suresh: Reset maar do chal jayega
+12/11/26, 13:40 - Ravi: Reset se chal gaya
+14/11/26, 08:10 - Ramesh: Sabke liye note: C2 pe E-47 phir aaya tha. Fins saaf karne se 4 din chala bas. Asli problem cooling fan motor ka bearing tha, 6205 badla, 45 min lage. Agli baar E-47 jaldi wapas aaye to pehle fan haath se ghuma ke dekhna, fins baad mein.
+14/11/26, 08:14 - Patil sir: Bahut badhiya Ramesh. Yeh sabko yaad rakhna hai.
+14/11/26, 08:15 - Ravi: 👍
+14/11/26, 08:20 - Suresh: Noted
+15/11/26, 15:30 - Ravi: CNC-3 pe SP-21 phir aa gaya, 3 din mein dobara
+15/11/26, 15:36 - Patil sir: Baar baar reset mat maaro. Drive cabinet ka cooling filter dekho, choke hoga to drive garam hota hai. Aur encoder cable X4 bhi daba ke dekho.
+15/11/26, 16:20 - Ravi: Filter poora dhool se bhara tha sir. Saaf kiya, cable bhi dheeli thi kas di.
+16/11/26, 10:00 - Meena madam: Is hafte audit hai. Sab log tool crib saaf rakhein.
+16/11/26, 10:02 - Anil: Ji madam
+17/11/26, 22:40 - Suresh: CV-L3 motor OL-2 pe trip. Relay reset kiya chal gaya.
+18/11/26, 06:50 - Anil: Raat ko CV-L3 do baar aur trip hua OL-2 pe
+18/11/26, 07:05 - Patil sir: Overload reset karne se kuch nahi hoga. Isolator band karke saare idler roller haath se ghumao, koi ek jaam hoga.
+18/11/26, 08:10 - Ramesh: Sir teesra idler jaam tha. Khol ke saaf kiya, ab free hai.
+19/11/26, 12:30 - Ravi: P4 pump bahut awaaz kar raha hai, pressure upar neeche ho raha hai
+19/11/26, 12:34 - Suresh: Air bleed kar do
+19/11/26, 12:50 - Ravi: Bleed kiya, abhi theek hai
+20/11/26, 09:00 - Meena madam: Sab dhyan dein. Naya LOTO SOP Rev 3 aaj se laagu hai, board pe laga diya hai. Emergency stop se kaam nahi chalega. Koi bhi guard kholne se pehle taala aur tag zaroori hai, kaam 2 minute ka ho tab bhi.
+20/11/26, 09:03 - Patil sir: Bilkul sahi. Emergency stop bijli nahi kaatta. Pichle saal doosre plant mein isi wajah se haath kata tha.
+20/11/26, 09:05 - Anil: Ji madam samajh gaya
+20/11/26, 09:06 - Suresh: Ok madam
+21/11/26, 14:10 - Ravi: P4 phir se awaaz kar raha hai, 2 din mein wapas
+21/11/26, 14:15 - Patil sir: Cavitation hai. Suction strainer khol ke dekho, basket choke hogi.
+21/11/26, 14:45 - Ravi: Strainer mein chips bhare the sir. Saaf kiya, pressure 3 bar steady.
+23/11/26, 11:20 - Anil: C1 ka belt slip kar raha hai E-31, tension badha diya
+24/11/26, 08:00 - Meena madam: Oil filter OF-75 store mein khatam hai. Order daal diya hai, agle hafte aayega.
+24/11/26, 08:02 - Ramesh: Ji madam
+26/11/26, 16:30 - Anil: C1 pe E-31 phir aaya. Belt chamak raha hai, ghis gaya hai.
+26/11/26, 16:34 - Patil sir: Chamakta belt tension se nahi sudhrega. BLT-A42 badlo aur pulley ki seedh straight edge se check karo.
+26/11/26, 17:30 - Anil: Belt badal diya, alignment 1 mm ke andar hai
+28/11/26, 09:15 - Meena madam: Is mahine repeat breakdown bahut hue. Jaldi wala kaam karke band mat karo, asli wajah dhoondho.
+28/11/26, 09:18 - Ramesh: Ji madam
+02/12/26, 22:20 - Suresh: C2 pe E-47 aaya night mein
+02/12/26, 22:58 - Suresh: Fins saaf kar diye, reset kiya, chal raha hai. Fan check nahi kiya, time nahi tha.
+03/12/26, 07:10 - Meena madam: Suresh fan kyun nahi dekha? Ramesh ka note padha tha na
+03/12/26, 07:14 - Suresh: Sorry madam, agli baar dekh lunga

@@ -1,0 +1,51 @@
+{
+ "started": "2026-12-06T18:50:18",
+ "url": "ws://127.0.0.1:8080",
+ "modes": [
+  "B",
+  "A-LOW",
+  "A-HIGH"
+ ],
+ "snrs": [
+  "clean",
+  "10",
+  "5",
+  "0"
+ ],
+ "clips": 18,
+ "trials": 216,
+ "sources": [
+  "tts"
+ ],
+ "concurrency": 4,
+ "speakers": [
+  [
+   "hi",
+   "TTS"
+  ],
+  [
+   "mr",
+   "TTS"
+  ],
+  [
+   "ta",
+   "TTS"
+  ]
+ ],
+ "vad_tuning": {
+  "positiveSpeechThreshold": 0.5,
+  "negativeSpeechThreshold": 0.35,
+  "minSpeechMs": 250,
+  "redemptionMs": 450
+ },
+ "stt_langs": "hi-IN,mr-IN,ta-IN,en-IN",
+ "network": {
+  "host": "asia-south1-aiplatform.googleapis.com",
+  "tcp_connect_ms_median": 9.0,
+  "tls_ready_ms_median": 24.9,
+  "samples": 5
+ },
+ "valid_for_language_claims": false,
+ "finished": "2026-12-06T19:12:25",
+ "errors": 0
+}

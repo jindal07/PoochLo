@@ -1,0 +1,6 @@
+[
+  {"code": "BRG-6205", "name": "Deep groove ball bearing 6205-2RS (cooling fan motor)", "quantity": 3, "min_quantity": 1},
+  {"code": "BLT-A42", "name": "Drive belt A42", "quantity": 1, "min_quantity": 1},
+  {"code": "OF-75", "name": "Oil filter element, AC-75", "quantity": 0, "min_quantity": 1},
+  {"code": "SL-P4", "name": "Mechanical seal kit, coolant pump P4", "quantity": 2, "min_quantity": 1}
+]

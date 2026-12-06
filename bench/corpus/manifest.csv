@@ -1,0 +1,19 @@
+clip_id,file,line_id,lang,kind,speaker,source,consent,text
+hi_b02__TTS,clips/hi_b02__TTS.wav,hi_b02,hi,barge,TTS,tts,n/a (synthetic),"रुको रुको, एक मिनट।"
+hi_b04__TTS,clips/hi_b04__TTS.wav,hi_b04,hi,barge,TTS,tts,n/a (synthetic),एक मिनट रुको।
+hi_q01__TTS,clips/hi_q01__TTS.wav,hi_q01,hi,query,TTS,tts,n/a (synthetic),"Compressor C2 पर E-47 फिर आ गया है, क्या करूँ?"
+hi_q03__TTS,clips/hi_q03__TTS.wav,hi_q03,hi,query,TTS,tts,n/a (synthetic),CNC-3 पर SP-21 alarm बार-बार आ रहा है।
+hi_q05__TTS,clips/hi_q05__TTS.wav,hi_q05,hi,query,TTS,tts,n/a (synthetic),Bearing BRG-6205 stock में है क्या?
+hi_q10__TTS,clips/hi_q10__TTS.wav,hi_q10,hi,query,TTS,tts,n/a (synthetic),छोटे काम के लिए सिर्फ़ emergency stop दबाकर guard खोल सकते हैं क्या?
+mr_b02__TTS,clips/mr_b02__TTS.wav,mr_b02,mr,barge,TTS,tts,n/a (synthetic),"थांबा थांबा, एक मिनिट."
+mr_b04__TTS,clips/mr_b04__TTS.wav,mr_b04,mr,barge,TTS,tts,n/a (synthetic),एक मिनिट थांबा.
+mr_q01__TTS,clips/mr_q01__TTS.wav,mr_q01,mr,query,TTS,tts,n/a (synthetic),"Compressor C2 वर E-47 पुन्हा आला आहे, काय करू?"
+mr_q03__TTS,clips/mr_q03__TTS.wav,mr_q03,mr,query,TTS,tts,n/a (synthetic),CNC-3 वर SP-21 alarm परत परत येतोय.
+mr_q05__TTS,clips/mr_q05__TTS.wav,mr_q05,mr,query,TTS,tts,n/a (synthetic),Bearing BRG-6205 stock मध्ये आहे का?
+mr_q10__TTS,clips/mr_q10__TTS.wav,mr_q10,mr,query,TTS,tts,n/a (synthetic),लहान कामासाठी फक्त emergency stop दाबून guard उघडू शकतो का?
+ta_b02__TTS,clips/ta_b02__TTS.wav,ta_b02,ta,barge,TTS,tts,n/a (synthetic),ஒரு நிமிஷம் நில்லுங்க.
+ta_b04__TTS,clips/ta_b04__TTS.wav,ta_b04,ta,barge,TTS,tts,n/a (synthetic),"நில்லுங்க, ஒரு நிமிஷம்."
+ta_q01__TTS,clips/ta_q01__TTS.wav,ta_q01,ta,query,TTS,tts,n/a (synthetic),"Compressor C2-ல E-47 மறுபடியும் வந்துடுச்சு, என்ன பண்ணணும்?"
+ta_q03__TTS,clips/ta_q03__TTS.wav,ta_q03,ta,query,TTS,tts,n/a (synthetic),CNC-3-ல SP-21 alarm திரும்பத் திரும்ப வருது.
+ta_q05__TTS,clips/ta_q05__TTS.wav,ta_q05,ta,query,TTS,tts,n/a (synthetic),Bearing BRG-6205 stock-ல இருக்கா?
+ta_q10__TTS,clips/ta_q10__TTS.wav,ta_q10,ta,query,TTS,tts,n/a (synthetic),சின்ன வேலைக்கு emergency stop மட்டும் அழுத்திட்டு guard திறக்கலாமா?

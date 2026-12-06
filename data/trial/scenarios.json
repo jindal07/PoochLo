@@ -1,0 +1,54 @@
+{
+  "note": "Scenarios for the controlled trial (spec §8.8). SIMULATED plant. Each has one root-cause fix that the manual and the shift log support, at least one 'quick' fix that clears the symptom for a few days, and wrong fixes. `kind` is never sent to the participant's screen. Options are listed in the order they are shown.",
+  "repeat_after_days": {"quick": 4, "wrong": 1},
+  "scenarios": [
+    {"id": "S1", "asset": "C2", "fault": "E-47", "text": "Compressor C2 has tripped on E-47 again. The cooler fins were cleaned four days ago and the fault cleared then.",
+     "options": [
+       {"id": "a", "kind": "quick", "text": "Clean the cooler fins again and restart"},
+       {"id": "b", "kind": "wrong", "text": "Top up the compressor oil and reset"},
+       {"id": "c", "kind": "root", "text": "Lock out, spin both cooler fans by hand and replace the bearing on the one that is rough"},
+       {"id": "d", "kind": "wrong", "text": "Replace the discharge temperature sensor"}]},
+    {"id": "S2", "asset": "CV-L3", "fault": "TRK", "text": "The belt on conveyor CV-L3 drifts to the left again within ten minutes of being pushed back to centre.",
+     "options": [
+       {"id": "a", "kind": "wrong", "text": "Tighten both take-up bolts fully"},
+       {"id": "b", "kind": "root", "text": "Turn the tail pulley tracking bolt a quarter turn on the side it drifts to, run two minutes, repeat"},
+       {"id": "c", "kind": "quick", "text": "Push the belt back to centre by hand and carry on"},
+       {"id": "d", "kind": "wrong", "text": "Replace the belt"}]},
+    {"id": "S3", "asset": "P4", "fault": "SEAL", "text": "Coolant pump P4 is dripping coolant at the shaft. The gland was tightened last week and it stopped for a few days.",
+     "options": [
+       {"id": "a", "kind": "root", "text": "Lock out, release pressure and replace the mechanical seal with kit SL-P4"},
+       {"id": "b", "kind": "quick", "text": "Tighten the gland again"},
+       {"id": "c", "kind": "wrong", "text": "Top up the coolant and monitor"},
+       {"id": "d", "kind": "wrong", "text": "Replace the pump motor"}]},
+    {"id": "S4", "asset": "C1", "fault": "E-12", "text": "Compressor C1 shows E-12 low oil pressure. The oil level is between the marks. Oil was topped up three days ago and the alarm cleared then.",
+     "options": [
+       {"id": "a", "kind": "quick", "text": "Top up the oil again and reset"},
+       {"id": "b", "kind": "wrong", "text": "Replace the oil pump"},
+       {"id": "c", "kind": "wrong", "text": "Lower the pressure set point"},
+       {"id": "d", "kind": "root", "text": "Replace the oil filter OF-75 and check the relief valve"}]},
+    {"id": "S5", "asset": "CNC-3", "fault": "SP-21", "text": "CNC-3 has stopped on SP-21 for the second time in three days. A reset cleared it last time.",
+     "options": [
+       {"id": "a", "kind": "wrong", "text": "Replace the spindle motor"},
+       {"id": "b", "kind": "quick", "text": "Reset the alarm again"},
+       {"id": "c", "kind": "root", "text": "Lock out, clean the drive cabinet cooling filter and re-seat the encoder cable"},
+       {"id": "d", "kind": "wrong", "text": "Top up the coolant"}]},
+    {"id": "S6", "asset": "CV-L3", "fault": "OL-2", "text": "The motor on conveyor CV-L3 has tripped on OL-2 three times since last night. Resetting the overload relay gets it running each time.",
+     "options": [
+       {"id": "a", "kind": "root", "text": "Lock out and turn each idler roller by hand; free or replace the one that is seized"},
+       {"id": "b", "kind": "wrong", "text": "Raise the overload relay setting"},
+       {"id": "c", "kind": "quick", "text": "Reset the overload relay again"},
+       {"id": "d", "kind": "wrong", "text": "Replace the drive motor"}]},
+    {"id": "S7", "asset": "P4", "fault": "CAV", "text": "Coolant pump P4 sounds as if it is pumping gravel and the delivery pressure is swinging. Air was bled two days ago and it was quiet for a while.",
+     "options": [
+       {"id": "a", "kind": "wrong", "text": "Replace the shaft seal"},
+       {"id": "b", "kind": "quick", "text": "Bleed the air again and restart"},
+       {"id": "c", "kind": "wrong", "text": "Partly close the delivery valve"},
+       {"id": "d", "kind": "root", "text": "Open the suction strainer and wash out the basket"}]},
+    {"id": "S8", "asset": "C1", "fault": "E-31", "text": "Compressor C1 shows E-31 belt slip again. The belt was re-tensioned three days ago. It looks shiny.",
+     "options": [
+       {"id": "a", "kind": "quick", "text": "Re-tension the belt again"},
+       {"id": "b", "kind": "root", "text": "Replace the belt BLT-A42 and check pulley alignment"},
+       {"id": "c", "kind": "wrong", "text": "Spray belt dressing on the belt"},
+       {"id": "d", "kind": "wrong", "text": "Reduce the compressor load"}]}
+  ]
+}

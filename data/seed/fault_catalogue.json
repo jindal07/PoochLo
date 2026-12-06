@@ -1,0 +1,11 @@
+{
+  "E-12": {"name": "Low oil pressure", "quick": "Topped up oil and reset the alarm.", "root": "Replaced the clogged oil filter OF-75 and checked the oil pump relief valve."},
+  "E-31": {"name": "Belt slip", "quick": "Re-tensioned the drive belt.", "root": "Replaced drive belt BLT-A42 and aligned the pulleys."},
+  "E-47": {"name": "Discharge over-temperature", "quick": "Cleaned the cooler fins and reset.", "root": "Replaced the cooling fan motor bearing BRG-6205; the fan was running slow."},
+  "SP-21": {"name": "Spindle drive alarm", "quick": "Reset the spindle drive alarm.", "root": "Cleaned the spindle drive cooling filter and re-seated the encoder cable."},
+  "CL-05": {"name": "Coolant level low", "quick": "Topped up coolant.", "root": "Fixed the leaking coolant return hose clamp, then topped up."},
+  "OL-2": {"name": "Motor overload", "quick": "Reset the overload relay.", "root": "Freed a seized idler roller and reset the overload relay."},
+  "TRK": {"name": "Belt tracking off-centre", "quick": "Pushed the belt back to centre.", "root": "Adjusted the tail pulley tracking bolt a quarter turn at a time until the belt ran true."},
+  "CAV": {"name": "Pump cavitation", "quick": "Bled air and restarted the pump.", "root": "Cleaned the blocked suction strainer."},
+  "SEAL": {"name": "Seal leak", "quick": "Tightened the gland and wiped the leak.", "root": "Replaced the pump seal SL-P4."}
+}

@@ -1,0 +1,743 @@
+{
+ "note": "What speakers record for the benchmark. `text` is the reference for error rate. `tts` exists only on the lines used for text-to-speech placeholders.",
+ "items": [
+  {
+   "id": "hi_q01",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Compressor C2 पर E-47 फिर आ गया है, क्या करूँ?",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   },
+   "tts": "कंप्रेसर सी टू पर, ई फोर्टी सेवन फिर आ गया है, क्या करूँ?"
+  },
+  {
+   "id": "hi_q02",
+   "lang": "hi",
+   "kind": "query",
+   "text": "E-47 fault का मतलब क्या होता है?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q03",
+   "lang": "hi",
+   "kind": "query",
+   "text": "CNC-3 पर SP-21 alarm बार-बार आ रहा है।",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CNC-3",
+    "fault": "SP-21",
+    "part": null
+   },
+   "tts": "सी एन सी थ्री पर, एस पी ट्वेंटी वन अलार्म बार-बार आ रहा है।"
+  },
+  {
+   "id": "hi_q04",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Conveyor CV-L3 का belt एक तरफ़ जा रहा है।",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q05",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Bearing BRG-6205 stock में है क्या?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "BRG-6205"
+   },
+   "tts": "बेयरिंग बी आर जी सिक्स टू ज़ीरो फाइव स्टॉक में है क्या?"
+  },
+  {
+   "id": "hi_q06",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Oil filter OF-75 store में है क्या?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "OF-75"
+   }
+  },
+  {
+   "id": "hi_q07",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Pump P4 के shaft के पास से coolant टपक रहा है।",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "P4",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q08",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Compressor C1 पर E-12 low oil pressure आ रहा है।",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C1",
+    "fault": "E-12",
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q09",
+   "lang": "hi",
+   "kind": "query",
+   "text": "C2 के fan motor के mounting bolt कितने torque पर कसने हैं?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": "C2",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q10",
+   "lang": "hi",
+   "kind": "query",
+   "text": "छोटे काम के लिए सिर्फ़ emergency stop दबाकर guard खोल सकते हैं क्या?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": null
+   },
+   "tts": "छोटे काम के लिए सिर्फ़ इमरजेंसी स्टॉप दबाकर गार्ड खोल सकते हैं क्या?"
+  },
+  {
+   "id": "hi_q11",
+   "lang": "hi",
+   "kind": "query",
+   "text": "Conveyor CV-L3 की motor OL-2 पर trip हो रही है।",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": "OL-2",
+    "part": null
+   }
+  },
+  {
+   "id": "hi_q12",
+   "lang": "hi",
+   "kind": "query",
+   "text": "C2 पर E-47 के लिए पिछली बार क्या किया गया था?",
+   "expected": {
+    "tools": [
+     "get_asset_history"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "hi_b01",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "रुको।"
+  },
+  {
+   "id": "hi_b02",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "रुको रुको, एक मिनट।",
+   "tts": "रुको रुको, एक मिनट।"
+  },
+  {
+   "id": "hi_b03",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "नहीं, पहले यह बताओ।"
+  },
+  {
+   "id": "hi_b04",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "एक मिनट रुको।",
+   "tts": "एक मिनट रुको।"
+  },
+  {
+   "id": "hi_b05",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "बस, समझ गया।"
+  },
+  {
+   "id": "hi_b06",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "रुको, bearing stock में है?"
+  },
+  {
+   "id": "hi_b07",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "अरे रुको, दूसरी बात पूछनी है।"
+  },
+  {
+   "id": "hi_b08",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "ठीक है, बस करो।"
+  },
+  {
+   "id": "hi_b09",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "सुनो, पहले LOTO बताओ।"
+  },
+  {
+   "id": "hi_b10",
+   "lang": "hi",
+   "kind": "barge",
+   "text": "Wait, wait."
+  },
+  {
+   "id": "ta_q01",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Compressor C2-ல E-47 மறுபடியும் வந்துடுச்சு, என்ன பண்ணணும்?",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   },
+   "tts": "கம்ப்ரசர் சி டூ-ல, ஈ ஃபார்ட்டி செவன் மறுபடியும் வந்துடுச்சு, என்ன பண்ணணும்?"
+  },
+  {
+   "id": "ta_q02",
+   "lang": "ta",
+   "kind": "query",
+   "text": "E-47 fault-னா என்ன அர்த்தம்?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q03",
+   "lang": "ta",
+   "kind": "query",
+   "text": "CNC-3-ல SP-21 alarm திரும்பத் திரும்ப வருது.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CNC-3",
+    "fault": "SP-21",
+    "part": null
+   },
+   "tts": "சி என் சி த்ரீ-ல, எஸ் பி ட்வென்டி ஒன் அலாரம் திரும்பத் திரும்ப வருது."
+  },
+  {
+   "id": "ta_q04",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Conveyor CV-L3 belt ஒரு பக்கமா போகுது.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q05",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Bearing BRG-6205 stock-ல இருக்கா?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "BRG-6205"
+   },
+   "tts": "பேரிங் பி ஆர் ஜி சிக்ஸ் டூ ஜீரோ ஃபைவ் ஸ்டாக்ல இருக்கா?"
+  },
+  {
+   "id": "ta_q06",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Oil filter OF-75 store-ல இருக்கா?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "OF-75"
+   }
+  },
+  {
+   "id": "ta_q07",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Pump P4 shaft பக்கத்துல coolant சொட்டுது.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "P4",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q08",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Compressor C1-ல E-12 low oil pressure வருது.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C1",
+    "fault": "E-12",
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q09",
+   "lang": "ta",
+   "kind": "query",
+   "text": "C2 fan motor mounting bolt-க்கு எவ்வளவு torque போடணும்?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": "C2",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q10",
+   "lang": "ta",
+   "kind": "query",
+   "text": "சின்ன வேலைக்கு emergency stop மட்டும் அழுத்திட்டு guard திறக்கலாமா?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": null
+   },
+   "tts": "சின்ன வேலைக்கு எமர்ஜென்சி ஸ்டாப் மட்டும் அழுத்திட்டு கார்டு திறக்கலாமா?"
+  },
+  {
+   "id": "ta_q11",
+   "lang": "ta",
+   "kind": "query",
+   "text": "Conveyor CV-L3 motor OL-2-ல trip ஆகுது.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": "OL-2",
+    "part": null
+   }
+  },
+  {
+   "id": "ta_q12",
+   "lang": "ta",
+   "kind": "query",
+   "text": "C2-ல E-47-க்கு போன தடவை என்ன பண்ணாங்க?",
+   "expected": {
+    "tools": [
+     "get_asset_history"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "ta_b01",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "நில்லுங்க."
+  },
+  {
+   "id": "ta_b02",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "ஒரு நிமிஷம் நில்லுங்க.",
+   "tts": "ஒரு நிமிஷம் நில்லுங்க."
+  },
+  {
+   "id": "ta_b03",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "இல்ல, முதல்ல இத சொல்லுங்க."
+  },
+  {
+   "id": "ta_b04",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "நில்லுங்க, ஒரு நிமிஷம்.",
+   "tts": "நில்லுங்க, ஒரு நிமிஷம்."
+  },
+  {
+   "id": "ta_b05",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "போதும், புரிஞ்சுது."
+  },
+  {
+   "id": "ta_b06",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "நில்லுங்க, bearing stock-ல இருக்கா?"
+  },
+  {
+   "id": "ta_b07",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "வேண்டாம், வேற கேக்கணும்."
+  },
+  {
+   "id": "ta_b08",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "சரி, போதும்."
+  },
+  {
+   "id": "ta_b09",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "கேளுங்க, முதல்ல LOTO சொல்லுங்க."
+  },
+  {
+   "id": "ta_b10",
+   "lang": "ta",
+   "kind": "barge",
+   "text": "Wait, wait."
+  },
+  {
+   "id": "mr_q01",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Compressor C2 वर E-47 पुन्हा आला आहे, काय करू?",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   },
+   "tts": "कंप्रेसर सी टू वर, ई फोर्टी सेवन पुन्हा आला आहे, काय करू?"
+  },
+  {
+   "id": "mr_q02",
+   "lang": "mr",
+   "kind": "query",
+   "text": "E-47 fault चा अर्थ काय आहे?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q03",
+   "lang": "mr",
+   "kind": "query",
+   "text": "CNC-3 वर SP-21 alarm परत परत येतोय.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CNC-3",
+    "fault": "SP-21",
+    "part": null
+   },
+   "tts": "सी एन सी थ्री वर, एस पी ट्वेंटी वन अलार्म परत परत येतोय."
+  },
+  {
+   "id": "mr_q04",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Conveyor CV-L3 चा belt एका बाजूला सरकतोय.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q05",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Bearing BRG-6205 stock मध्ये आहे का?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "BRG-6205"
+   },
+   "tts": "बेअरिंग बी आर जी सिक्स टू झीरो फाइव्ह स्टॉक मध्ये आहे का?"
+  },
+  {
+   "id": "mr_q06",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Oil filter OF-75 store मध्ये आहे का?",
+   "expected": {
+    "tools": [
+     "check_part_stock"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": "OF-75"
+   }
+  },
+  {
+   "id": "mr_q07",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Pump P4 च्या shaft जवळून coolant गळतंय.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "P4",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q08",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Compressor C1 वर E-12 low oil pressure येतोय.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "C1",
+    "fault": "E-12",
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q09",
+   "lang": "mr",
+   "kind": "query",
+   "text": "C2 च्या fan motor चे mounting bolt किती torque ला घट्ट करायचे?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": "C2",
+    "fault": null,
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q10",
+   "lang": "mr",
+   "kind": "query",
+   "text": "लहान कामासाठी फक्त emergency stop दाबून guard उघडू शकतो का?",
+   "expected": {
+    "tools": [
+     "search_knowledge"
+    ],
+    "asset": null,
+    "fault": null,
+    "part": null
+   },
+   "tts": "लहान कामासाठी फक्त इमर्जन्सी स्टॉप दाबून गार्ड उघडू शकतो का?"
+  },
+  {
+   "id": "mr_q11",
+   "lang": "mr",
+   "kind": "query",
+   "text": "Conveyor CV-L3 ची motor OL-2 वर trip होतेय.",
+   "expected": {
+    "tools": [
+     "get_asset_history",
+     "search_knowledge",
+     "get_procedure"
+    ],
+    "asset": "CV-L3",
+    "fault": "OL-2",
+    "part": null
+   }
+  },
+  {
+   "id": "mr_q12",
+   "lang": "mr",
+   "kind": "query",
+   "text": "C2 वर E-47 साठी मागच्या वेळी काय केलं होतं?",
+   "expected": {
+    "tools": [
+     "get_asset_history"
+    ],
+    "asset": "C2",
+    "fault": "E-47",
+    "part": null
+   }
+  },
+  {
+   "id": "mr_b01",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "थांबा."
+  },
+  {
+   "id": "mr_b02",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "थांबा थांबा, एक मिनिट.",
+   "tts": "थांबा थांबा, एक मिनिट."
+  },
+  {
+   "id": "mr_b03",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "नाही, आधी हे सांगा."
+  },
+  {
+   "id": "mr_b04",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "एक मिनिट थांबा.",
+   "tts": "एक मिनिट थांबा."
+  },
+  {
+   "id": "mr_b05",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "बस, समजलं."
+  },
+  {
+   "id": "mr_b06",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "थांबा, bearing stock मध्ये आहे का?"
+  },
+  {
+   "id": "mr_b07",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "अरे थांबा, दुसरं विचारायचं आहे."
+  },
+  {
+   "id": "mr_b08",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "ठीक आहे, पुरे."
+  },
+  {
+   "id": "mr_b09",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "ऐका, आधी LOTO सांगा."
+  },
+  {
+   "id": "mr_b10",
+   "lang": "mr",
+   "kind": "barge",
+   "text": "Wait, wait."
+  }
+ ]
+}

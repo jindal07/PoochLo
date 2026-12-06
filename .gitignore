@@ -1,0 +1,29 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Benchmark: speakers' recordings are not committed (consent covers measurement, not publication).
+# The CC0 noise beds and the results are committed; the raw downloads are not.
+bench/corpus/clips/
+bench/noise/raw/
+
+# Embedding cache, rebuilt from data/ on demand
+.cache/
