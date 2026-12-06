@@ -29,7 +29,7 @@ Phone or laptop browser (React PWA)
                      │ WebSocket
 Gateway (FastAPI on Cloud Run, Mumbai)
   Google ADK live session ─► Gemini Live (gemini-3.8-live, Vertex AI, asia-south1)
-  12 tools: search documents, read CMMS history and stock, propose / confirm actions, record lockout, debrief
+  13 tools: search documents, read CMMS history and stock, propose / confirm actions, record lockout, debrief, handover
   Policy guard in code: lockout gate, two-step writes, roles, audit trail
      │                    │                         │
   Document index      Atlas CMMS (live)         BigQuery
@@ -43,6 +43,7 @@ Gateway (FastAPI on Cloud Run, Mumbai)
 - **Lockout-tagout gate:** steps from a section marked hazardous are withheld until the technician confirms lockout for that machine. The check is in code, not only in the prompt.
 - **Two-step writes:** the agent can only propose a work order or reservation. It reads the proposal back, and nothing is written until the technician says yes. A correction ("no, quantity one") replaces the proposal.
 - **Fix-note loop:** when the job is done, a 20-second spoken debrief becomes a structured note on the work order. It is searchable at once, marked unverified until a supervisor approves it.
+- **Shift handover:** "Pichhli shift mein kya hua?" gets a spoken briefing from the CMMS: jobs still open, what was closed and how, faults that came back, new fix notes, parts out of stock.
 
 ## Try the deployed app
 

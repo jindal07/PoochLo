@@ -12,4 +12,5 @@ backend/tests
 backend/scripts
 bench
 docs
+demo
 infra

@@ -16,6 +16,8 @@ Last updated: 6 Dec 2026. The build spec is `CLAUDE.md` (a copy of `POOCHLO_BUIL
 | H | Benchmark (spec Phase 5) | **Harness built and proven on placeholder clips, at gate. No valid results yet: needs native-speaker recordings** |
 | I | FTFR and trial (spec Phase 6) | **Built and machine-checked, at gate. The trial itself has not been run: needs 4 participants** |
 | J | Deploy and polish (spec Phase 7) | Deployed; gate passed on the owner's report of a phone test (6 Dec) |
+| P1 | Shift handover briefing | Built and checked by voice (6 Dec). The other P1 items are not started |
+| Demo | 1–2 minute demo video | **Not recorded yet.** Owner recording by hand; an automated recording was started and left unfinished |
 
 ## Stage A: what exists
 
@@ -429,6 +431,28 @@ Honest limits of this deployment:
 - **Cost is not measured.** An always-on instance bills continuously; the spec's estimate for it was about $10 to 15 over the build period. Gemini usage has not been checked against the credits.
 - **No read-only Atlas login for judges yet** (spec §14). Creating it was held back for the owner's decision.
 
+## P1: shift handover (6 Dec)
+
+- **What it does:** asked "pichhli shift mein kya hua?", the agent calls `shift_handover` and briefs the technician coming on: jobs still open, jobs closed and how, any fault that came back within a week of being "fixed", new fix notes (whose, and whether approved), and parts out of stock. Default window 12 hours; up to 72.
+- **Where:** `backend/app/agent/tools/handover.py`, one section in the prompt, the agent's 13th tool. Read-only: work orders and stock live from Atlas, fix notes from the debriefs saved on them. Fix notes it draws on appear as source chips.
+- **Verified:** 4 unit tests (sorting into open / closed / notes, the came-back rule, a quiet shift, the tool against the test CMMS). By voice, `scripts/e2e_handover.py` against real Gemini and live Atlas: a debrief in one session, then a new session asking for the handover. All 10 checks passed: the briefing came from the tool and not a document search; it found the open conveyor job, the closed bearing job and the new fix note; the note was cited as unverified; the agent named each of them and added that OF-75 is out of stock. It also flagged, correctly, that E-47 on C2 had been "fixed" four days earlier in the seeded history.
+- **Limits:** one run, synthetic Hindi speech. "Last shift" is a number of hours, not the plant's shift roster. Fix notes carry a date but no time, so a note from earlier the same day counts as this shift's. Only fix notes saved since the gateway last started, or stored on voice-raised work orders in Atlas, are known. The briefing took about 20 seconds to speak, longer than any other answer; not interrupted in the test. No button for it in the app: it is asked by voice.
+
+## Demo video (6 Dec)
+
+**No demo video exists yet.** The owner is recording it by hand from `demo/RECORDING_SCRIPT.md`.
+
+An automated recording was started and stopped unfinished:
+- **Built:** `demo/make_audio.py` (the technician's lines in synthetic ElevenLabs voices, plus a CC0 machine-noise bed at a set SNR), `frontend/scripts/record-demo.mjs` (drives the real app in Chromium, speaks the lines into a fake microphone over the noise, captures screen, both audio paths and every gateway event), and two detector probes (`demo/vad_probe.py`, `demo/vad_recorded.py`).
+- **Not working:** both full takes against the deployed app stopped hearing the technician right after the camera scene. The cause was not found; it may be the recording rig and not the app. The owner should try the camera step by hand before relying on it.
+- **Not committed:** the Remotion edit (`demo/video/`) is half written and does not build.
+
+What the attempt did establish:
+- **ElevenLabs voices are understood.** One test line each in Hindi, Marathi and Tamil got the right tool call with the right machine and fault code, and an answer in the same language. Synthetic speech, one line per language: a functional check, not a language claim.
+- **A bug it found, now fixed and deployed:** the agent's "one second" filler was in Hindi even for a Marathi speaker (3 of 3 runs). The prompt now gives the filler per language; re-checked for Marathi, Tamil and Hindi.
+- **A fault in my own rig, not the app:** heavy screen capture starved the browser's audio thread and dropped about 3 s of microphone audio in 130 s (my estimate from the recording length), which first looked like the app failing in noise. With lighter capture nothing was dropped.
+- **Raw noise without the browser's noise suppression** (this method bypasses it): at 5 dB SNR, 10 of 12 lines were detected and several lost their first words; at 10 dB, 8 of 8 were detected. One probe run each, synthetic voice. A real microphone path is suppressed first, so this is harsher than a device.
+
 ## Simulated data in the UI (all labelled SIMULATED on screen)
 
 - `frontend/src/session/sim/scenarios.ts`: scripted transcripts, latencies, stock counts and the work-order number `SIM-1047`. No value is a measurement.
@@ -473,6 +497,7 @@ Honest limits of this deployment:
 | Public URL with no gate (§14) | A shared access code, carried in the link, for voice sessions and writes | An open URL would let anyone spend the project's Gemini credits and write to the CMMS |
 | `GET /healthz` | The app uses `/api/health` | Cloud Run intercepts `/healthz` |
 | Cloud Run flags in §8.2 | Same, plus `--max-instances=1` | Session state is in the gateway's memory, so two instances would disagree |
+| `shift_handover(line="L3", hours=12)` | `shift_handover(hours=12)` | The demo plant has one line; every machine is on it |
 | LOTO warning style | Black-and-yellow hazard stripe with icon and text | Brand yellow must not be mistaken for a caution signal |
 
 ## Notes for later stages

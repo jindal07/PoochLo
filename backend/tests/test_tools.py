@@ -151,3 +151,88 @@ async def test_a_relevant_fix_note_always_gets_a_result_slot():
     index._embed = embed
     got = [h.chunk.id for h in await index.query("anything")]
     assert got == ["m1", "m2", "n1", "c1"]
+
+
+# ───────────── shift handover ─────────────
+
+from datetime import datetime, timedelta  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
+
+from app.agent.tools import handover  # noqa: E402
+from app.cmms.base import Part, WorkOrder  # noqa: E402
+from app.fixnotes import FixNote  # noqa: E402
+
+NOW = datetime(2026, 12, 6, 6, 0, tzinfo=ZoneInfo("Asia/Kolkata"))  # the morning shift coming on
+
+
+def _wo(id, asset, fault, opened_h_ago, closed_h_ago=None, cohort="poochlo", feedback=None, raised_by="ravi", scripted=False):
+    return WorkOrder(
+        id=id, title=f"[{fault}] {asset}", status="COMPLETE" if closed_h_ago is not None else "OPEN", asset_code=asset, cohort=cohort, fault_code=fault,
+        feedback=feedback, raised_by=raised_by, scripted=scripted, created_at=NOW - timedelta(hours=opened_h_ago),
+        completed_on=None if closed_h_ago is None else NOW - timedelta(hours=closed_h_ago), extra={"customId": f"WO{id:06d}"},
+    )
+
+
+def _note(wo_id, date, approved=False):
+    return FixNote(id=f"fixnote-{wo_id}", work_order_id=wo_id, asset_id="C2", cause="Fan motor bearing worn", action="Replaced BRG-6205", minutes=45,
+                   tip="Spin the fan by hand first", author="ravi", fault_code="E-47", status="approved" if approved else "pending_approval", date=date,
+                   work_order_number=f"WO{wo_id:06d}")
+
+
+PARTS = [Part(1, "BRG-6205", "Bearing", 3, 1), Part(2, "OF-75", "Oil filter", 0, 1), Part(3, "BLT-A42", "Belt", 1, 1)]
+
+
+def test_handover_sorts_the_shift_into_open_closed_and_notes():
+    orders = [
+        _wo(1, "C2", "E-47", opened_h_ago=5, closed_h_ago=3, feedback="Replaced fan motor bearing"),   # raised and closed this shift
+        _wo(2, "CV-L3", "OL-2", opened_h_ago=2, raised_by="meena"),                                      # raised this shift, still open
+        _wo(3, "P4", "SEAL", opened_h_ago=40),                                                           # carried over from an earlier shift, still open
+        _wo(4, "CNC-3", "SP-21", opened_h_ago=60, closed_h_ago=30, feedback="Reset drive"),              # closed before this shift: not in the briefing
+        _wo(5, "C1", "E-12", opened_h_ago=3, closed_h_ago=1, cohort="poochlo_trial"),                    # a trial decision, not a plant event
+    ]
+    out, used = handover.build_handover(orders, [_note(1, "2026-12-06"), _note(4, "2026-12-01")], PARTS, NOW, hours=12)
+    assert [r["work_order_id"] for r in out["still_open"]] == [3, 2]          # oldest first
+    assert out["still_open"][0]["hours_open"] == 40.0 and out["still_open"][1]["raised_by"] == "meena"
+    assert [r["work_order_id"] for r in out["closed_this_shift"]] == [1]
+    assert out["closed_this_shift"][0]["what_was_done"] == "Replaced fan motor bearing"
+    assert [n["work_order"] for n in out["new_fix_notes"]] == ["WO000001"] and [n.id for n in used] == ["fixnote-1"]
+    assert out["new_fix_notes"][0]["approved"] is False and "unverified" in out["new_fix_notes"][0]
+    assert out["out_of_stock"] == ["OF-75"] and out["low_stock"] == [{"part_code": "BLT-A42", "quantity": 1}]
+    assert out["counts"] == {"still_open": 2, "closed": 1, "came_back": 0, "fix_notes": 1, "out_of_stock": 1}
+    assert "2 jobs still open" in out["speak_hint"] and "1 job closed" in out["speak_hint"]
+
+
+def test_handover_flags_a_fault_that_came_back_within_a_week():
+    orders = [
+        _wo(1, "C2", "E-47", opened_h_ago=100, closed_h_ago=96, feedback="Cleaned cooler fins"),  # the quick fix, four days ago
+        _wo(2, "C2", "E-47", opened_h_ago=2),                                                       # back again this shift
+        _wo(3, "C1", "E-47", opened_h_ago=100, closed_h_ago=96, feedback="Cleaned cooler fins"),  # same fault, other machine: not a repeat
+        _wo(4, "CV-L3", "OL-2", opened_h_ago=24 * 20, closed_h_ago=24 * 19),                        # same machine as below, but longer than a week ago
+        _wo(5, "CV-L3", "OL-2", opened_h_ago=1),
+        _wo(6, "C2", "E-47", opened_h_ago=50, closed_h_ago=49, scripted=True),                      # a scripted trial repeat never counts
+    ]
+    out, _ = handover.build_handover(orders, [], PARTS, NOW, hours=12)
+    assert out["faults_that_came_back"] == [{
+        "asset_id": "C2", "fault_code": "E-47", "number": handover.number_of(orders[1]), "previous_fix": "Cleaned cooler fins",
+        "previous_fix_on": "02 Dec", "previous_number": handover.number_of(orders[0]),
+    }]
+    assert "1 fault that came back" in out["speak_hint"]
+
+
+def test_handover_of_a_quiet_shift_says_so():
+    out, used = handover.build_handover([_wo(1, "C2", "E-47", opened_h_ago=60, closed_h_ago=30)], [_note(1, "2026-12-01")], PARTS, NOW, hours=12)
+    assert out["ui_summary"] == "Quiet shift" and out["still_open"] == [] and out["closed_this_shift"] == [] and used == []
+    assert "Nothing was raised" in out["speak_hint"] and "OF-75" in out["speak_hint"]
+
+
+async def test_handover_tool_reads_the_cmms_and_shows_fix_notes_as_sources(ctx, monkeypatch):
+    wo = await ctx.cmms.create_work_order("C2", "[E-47] C2", "", "E-47", "poochlo", raised_by="ravi")
+    await ctx.cmms.close_work_order(wo.id, "Replaced fan motor bearing")
+    await ctx.cmms.create_work_order("C1", "[E-12] C1", "", "E-12", "poochlo", raised_by="meena")
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    note = _note(wo.id, today)
+    monkeypatch.setattr(runtime, "fix_notes", SimpleNamespace(list=lambda: [note]))
+    out = await handover.shift_handover(tool_context=ctx.tool)
+    assert out["counts"]["still_open"] == 1 and out["counts"]["closed"] == 1 and out["counts"]["fix_notes"] == 1
+    chips = [s for e in ctx.events if e["type"] == "sources" for s in e["sources"]]
+    assert [c["id"] for c in chips] == [note.id] and chips[0]["docType"] == "fix_note" and chips[0]["approved"] is False

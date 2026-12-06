@@ -27,3 +27,9 @@ bench/noise/raw/
 
 # Embedding cache, rebuilt from data/ on demand
 .cache/
+
+# Demo video: raw recordings, generated speech and renders are rebuilt by the scripts in demo/
+demo/out/
+demo/video/node_modules/
+demo/video/public/raw/
+demo/video/out/

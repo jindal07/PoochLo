@@ -12,6 +12,7 @@ backend/tests
 backend/scripts
 bench
 docs
+demo
 infra
 *.md
 !data/**/*.md

@@ -54,7 +54,7 @@ class Voice:
 
     def __init__(self, tech="ravi", role="technician"):
         self.url = f"{WS}/ws/live?tech_id={tech}&role={role}&lang_hint=hi&vad_mode=B&origin=test&code={os.environ.get('ACCESS_CODE', '')}"
-        self.tools, self.events, self.said = [], [], []
+        self.tools, self.events, self.said, self.results = [], [], [], []
         self.done = asyncio.Event()
         self.busy = set()
         self.last = time.monotonic()
@@ -88,6 +88,7 @@ class Voice:
                 print(f"{stamp}   tool {e['name']}({json.dumps(e['args'], ensure_ascii=False)[:150]})")
             elif k == "tool_result":
                 self.busy.discard(e["callId"])
+                self.results.append((e["name"], e.get("summary", "")))
                 print(f"{stamp}   ->   {e['name']} {e['durationMs']} ms: {e.get('summary', '')}")
             elif k in ("sources", "camera_read", "debrief", "action_proposed", "action_executed", "action_cancelled", "loto", "error"):
                 self.events.append(e)
@@ -217,4 +218,5 @@ async def main():
     print("\nALL PASSED" if all(results) else "\nSOME CHECKS FAILED")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
