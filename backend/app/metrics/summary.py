@@ -8,6 +8,14 @@ from datetime import datetime, timezone
 # Sessions that are people using the product, as opposed to test scripts and the benchmark harness.
 REAL_ORIGINS = "('app', 'trial')"
 
+# Only a participant's first answer to each scenario counts ("right at the first attempt"). A second answer to the
+# same scenario (a restarted page, a second sitting) is kept in the table but left out of every figure.
+FIRST_ATTEMPTS = """
+SELECT * FROM `{ds}.trial_attempts`
+WHERE NOT is_test
+QUALIFY ROW_NUMBER() OVER (PARTITION BY UPPER(TRIM(participant)), scenario_id ORDER BY ts) = 1
+"""
+
 FTFR_SQL = """
 SELECT cohort,
        COUNTIF(ftf_status IN ('first_time_fixed', 'repeated', 'pending')) AS closed,
@@ -18,6 +26,7 @@ SELECT cohort,
        MAX(synced_at) AS synced_at
 FROM `{ds}.work_orders`
 WHERE cohort IS NOT NULL AND cohort != 'trial_selftest' AND cohort != 'automated_test'
+  AND (cohort NOT IN ('poochlo_trial', 'control_trial') OR attempt_id IN (SELECT attempt_id FROM (""" + FIRST_ATTEMPTS + """)))
 GROUP BY cohort ORDER BY cohort
 """
 
@@ -29,13 +38,12 @@ SELECT condition,
        APPROX_QUANTILES(time_to_decision_s, 2)[OFFSET(1)] AS median_time_s,
        APPROX_QUANTILES(lookups, 2)[OFFSET(1)] AS median_lookups,
        COUNTIF(NOT wo_created_ok) AS work_order_failures
-FROM `{ds}.trial_attempts`
-WHERE NOT is_test
+FROM (""" + FIRST_ATTEMPTS + """)
 GROUP BY condition ORDER BY condition
 """
 
 TRIAL_LANG_SQL = """
-SELECT language, COUNT(*) AS attempts FROM `{ds}.trial_attempts` WHERE NOT is_test AND condition = 'poochlo' GROUP BY language ORDER BY attempts DESC
+SELECT language, COUNT(*) AS attempts FROM (""" + FIRST_ATTEMPTS + """) WHERE condition = 'poochlo' GROUP BY language ORDER BY attempts DESC
 """
 
 LIVE_SQL = f"""

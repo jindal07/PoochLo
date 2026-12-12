@@ -92,3 +92,34 @@ def test_rate_by_cohort_counts_only_what_can_be_judged():
 def test_no_judged_work_gives_no_rate_rather_than_zero_or_one():
     c = by_cohort(judge([wo("C2", "E-47", 2)], NOW))[0]
     assert c.judged == 0 and c.rate is None
+
+
+async def test_a_second_answer_to_the_same_scenario_is_refused():
+    import pytest
+    from app.cmms.fake import FakeCMMS
+    from app.metrics import trial
+
+    class Store:
+        enabled = True
+
+        def __init__(self, answered):
+            self.answered = answered
+            self.rows = []
+
+        async def query(self, sql, params=None):
+            return [{"n": 1 if (params["p"], params["s"]) in self.answered else 0}]
+
+        async def append(self, table, rows):
+            self.rows += rows
+
+    cmms = FakeCMMS()
+    for code in ("C1", "C2", "CNC-3", "CV-L3", "P4"):
+        cmms.add_asset(code, code)
+    store = Store({("AK", "S1")})
+    args = dict(consent=True, group="A", option_id="c", language="hi", time_to_decision_s=30, lookups=1, turns=1)
+    with pytest.raises(trial.TrialError, match="already answered S1"):
+        await trial.record_attempt(cmms, store, participant=" ak ", scenario_id="S1", **args)
+    assert store.rows == [] and not cmms.work_orders  # nothing written for the refused answer
+    await trial.record_attempt(cmms, store, participant="AK", scenario_id="S2", **{**args, "option_id": "b"})
+    await trial.record_attempt(cmms, store, participant="TEST1", scenario_id="S1", **args)  # practice runs may repeat
+    assert [r["scenario_id"] for r in store.rows] == ["S2", "S1"]

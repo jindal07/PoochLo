@@ -62,6 +62,14 @@ async def record_attempt(cmms: CMMSClient, store, *, participant: str, consent: 
         raise TrialError("Group must be A or B.")
 
     is_test = participant.upper().startswith("TEST")
+    # One answer per participant per scenario: a second one would let them change their mind after seeing more.
+    if not is_test and getattr(store, "enabled", False):
+        done = await store.query(
+            "SELECT COUNT(*) AS n FROM `{ds}.trial_attempts` WHERE NOT is_test AND UPPER(TRIM(participant)) = @p AND scenario_id = @s",
+            {"p": participant.upper(), "s": scenario_id},
+        )
+        if done and done[0]["n"]:
+            raise TrialError(f"{participant} has already answered {scenario_id}. Only the first answer counts; go on to the next scenario.")
     condition = condition_for(group, scenario_id)
     cohort = COHORT_SELFTEST if is_test else (COHORT_TRIAL_POOCHLO if condition == "poochlo" else COHORT_TRIAL_CONTROL)
     attempt_id = uuid.uuid4().hex[:10]
