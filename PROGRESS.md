@@ -455,6 +455,10 @@ What the attempt did establish:
 - **A fault in my own rig, not the app:** heavy screen capture starved the browser's audio thread and dropped about 3 s of microphone audio in 130 s (my estimate from the recording length), which first looked like the app failing in noise. With lighter capture nothing was dropped.
 - **Raw noise without the browser's noise suppression** (this method bypasses it): at 5 dB SNR, 10 of 12 lines were detected and several lost their first words; at 10 dB, 8 of 8 were detected. One probe run each, synthetic voice. A real microphone path is suppressed first, so this is harsher than a device.
 
+## Trial log
+
+- **12 Dec, first participant run discarded at the owner's request.** Reasons, all about how the session ran, not its outcome: the page was started twice so one scenario was answered twice; the four document-only scenarios were answered in 2 to 6 seconds without opening any document; people talking nearby were picked up as questions. Its 9 attempts and 14 Atlas work orders were deleted. Outcome before deletion, for the record: 2 of 4 right with PoochLo, 2 of 4 with the documents. A second answer to the same scenario is now refused, and only first answers count.
+
 ## Simulated data in the UI (all labelled SIMULATED on screen)
 
 - `frontend/src/session/sim/scenarios.ts`: scripted transcripts, latencies, stock counts and the work-order number `SIM-1047`. No value is a measurement.
