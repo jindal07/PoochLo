@@ -43,3 +43,6 @@ frontend/scripts/record-demo.mjs
 
 # Screen recordings for the demo video (large, kept local)
 *.mp4
+
+# Pitch deck PDFs (kept local)
+*.pdf
