@@ -458,6 +458,7 @@ What the attempt did establish:
 ## Trial log
 
 - **12 Dec, first participant run discarded at the owner's request.** Reasons, all about how the session ran, not its outcome: the page was started twice so one scenario was answered twice; the four document-only scenarios were answered in 2 to 6 seconds without opening any document; people talking nearby were picked up as questions. Its 9 attempts and 14 Atlas work orders were deleted. Outcome before deletion, for the record: 2 of 4 right with PoochLo, 2 of 4 with the documents. A second answer to the same scenario is now refused, and only first answers count.
+- **12 Dec, participant RK (Group A), a different person, who did not see the first session.** One sitting, 8 attempts, all recorded with their work orders. With PoochLo 3 of 4 right (median 28 s); with the documents 0 of 4 (median 8 s), but each document fault was decided in 5 to 11 seconds after opening 3 to 7 documents, so the documents were opened rather than read. Read the control figure with that in mind. Entered first as "AK" and corrected to RK the same day.
 
 ## Simulated data in the UI (all labelled SIMULATED on screen)
 
