@@ -458,7 +458,9 @@ What the attempt did establish:
 ## Trial log
 
 - **12 Dec, first participant run discarded at the owner's request.** Reasons, all about how the session ran, not its outcome: the page was started twice so one scenario was answered twice; the four document-only scenarios were answered in 2 to 6 seconds without opening any document; people talking nearby were picked up as questions. Its 9 attempts and 14 Atlas work orders were deleted. Outcome before deletion, for the record: 2 of 4 right with PoochLo, 2 of 4 with the documents. A second answer to the same scenario is now refused, and only first answers count.
-- **12 Dec, participant RK (Group A), a different person, who did not see the first session.** One sitting, 8 attempts, all recorded with their work orders. With PoochLo 3 of 4 right (median 28 s); with the documents 0 of 4 (median 8 s), but each document fault was decided in 5 to 11 seconds after opening 3 to 7 documents, so the documents were opened rather than read. Read the control figure with that in mind. Entered first as "AK" and corrected to RK the same day.
+- **12 Dec, participant AK (Group A), second sitting.** Same person as the discarded run above, so not blind: AK had seen all 8 scenarios and PoochLo's answers to S1 and S4. One sitting, 8 attempts. With PoochLo 3 of 4 right (median 28 s); with the documents 0 of 4, each decided in 5 to 11 seconds after opening 3 to 7 documents, so the documents were opened rather than read.
+- **12 Dec, participant RK (Group B), first sitting, did not see the other sessions.** 8 attempts. With PoochLo 4 of 4 right (median 43 s); with the documents 3 of 4 right, each decided in about 10 seconds after opening 6 or 7 documents, again too fast to have read them.
+- **What these two runs can and cannot say:** n=2, one of them a second sitting, and in neither run were the documents read before deciding. The control figures therefore do not measure what the manual and shift log are worth. Report them as a preliminary run with these caveats, not as a comparison.
 
 ## Simulated data in the UI (all labelled SIMULATED on screen)
 
