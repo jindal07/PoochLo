@@ -56,6 +56,16 @@ Gateway (FastAPI on Cloud Run, Mumbai)
 
 The app runs on Cloud Run at `https://poochlo-7alsz36lca-el.a.run.app`. Starting a voice session or saving anything needs an access code, which is carried in the link shared by the project owner (`?code=…`). Use Chrome and a headset: with a loudspeaker next to the microphone, the agent can interrupt itself.
 
+| Page | Path | What it is |
+|---|---|---|
+| Live | `/` | Talk to the agent; the glass-box panel shows transcript, sources, tool calls and latency |
+| Fix notes | `/approvals` | Notes from debriefs; a supervisor approves them |
+| Results | `/dashboard` | The figures below, computed live from BigQuery |
+| Trial | `/trial` | The controlled trial (see Trial protocol) |
+| Settings | `/settings` | Technician ID, role, language, speech-detection mode, access code |
+
+The work orders the agent raises can be checked in the Atlas CMMS web app at `https://cmms.34-93-127-110.sslip.io`. A view-only login for judges is given in the submission form, not here.
+
 A flow that shows most of it, in Hindi:
 
 1. "C2 pe E-47 phir aa gaya, kya karun?" The agent recalls the machine's history, cites the manual and a WhatsApp message, and asks about lockout.
@@ -83,7 +93,32 @@ cd ../frontend && npm install && npm run build
 cd ../backend && uv run uvicorn app.main:app --port 8080     # open http://127.0.0.1:8080
 ```
 
-Deploy to Cloud Run with `infra/deploy_gateway.sh`. Tests: `cd backend && uv run pytest` (unit), `uv run pytest -m live_cmms` (against Atlas), `uv run python scripts/e2e_flow.py` (the voice flow above, end to end).
+Deploy to Cloud Run with `infra/deploy_gateway.sh`; `infra/deploy_gateway.sh --link` prints the link to share, with its access code. Tests: `cd backend && uv run pytest` (unit), `uv run pytest -m live_cmms` (against Atlas), `uv run python scripts/e2e_flow.py` (the voice flow above, end to end).
+
+Other commands, from the repository root:
+
+| Command | What it does |
+|---|---|
+| `uv run --project backend python infra/atlas/reset_demo.py` | Puts Atlas back to the demo's starting state: deletes voice-raised work orders, restocks parts, re-dates the "cleaned 4 days ago" history. Restart the gateway afterwards |
+| `cd backend && uv run python -m app.metrics.sync` | Copies Atlas work orders into BigQuery and recomputes first-time fix |
+| `cd backend && uv run python -m app.metrics.report` | Rewrites the Results section of this README from BigQuery |
+| `uv run --project backend --group bench python bench/corpus/import_take.py <file> <initials>` | Splits one recording of the Hindi benchmark lines ([bench/corpus/hindi_recording.html](bench/corpus/hindi_recording.html)) into clips |
+
+## Configuration
+
+Settings live in `.env` locally (copy [.env.example](.env.example)) and in Cloud Run and Secret Manager when deployed. Current values:
+
+| Setting | Value | Why |
+|---|---|---|
+| Live model | `gemini-3.8-live`, Vertex AI, `asia-south1` (Mumbai) | Closest region that serves it |
+| Text model (fix notes) | `gemini-3.8-flash`, `global` | Not served from `asia-south1` for this project |
+| Speech detection | Mode B: on-device Silero VAD opens and closes each turn; thresholds 0.7 / 0.55, at least 250 ms of speech | The server's own detection missed short interruptions in noise in the placeholder benchmark |
+| Retrieval | Local index (`RAG_BACKEND=local`), `text-multilingual-embedding-002` | No standing cost |
+| CMMS | Atlas, self-hosted on a GCE e2-medium VM in `asia-south1-a` | Live system, not a mock |
+| Metrics | BigQuery dataset `poochlo` | |
+| Cloud Run | 1 instance always on (min 1, max 1), 1 vCPU, 1 GiB, 1-hour sockets, session affinity | Session state is in the gateway's memory |
+| Access code | Secret `access-code`, required for voice sessions and every write | Keeps strangers off the project's credits and CMMS |
+| Secrets | `atlas-user`, `atlas-password`, `access-code`, `atlas-judge-password` in Secret Manager; never in the repository | |
 
 ## Results
 
@@ -167,7 +202,9 @@ Run it from the Trial page of the app.
 - **No sign-in.** The technician ID and role are chosen in Settings. The access code keeps strangers out; it does not identify anyone.
 - **One gateway instance.** Pending actions and lockout confirmations are held in its memory and are lost if it restarts.
 - **Echo.** Measurements and the demo assume a headset.
-- **First answer is slower than the one-second target.** In checks so far it arrives about 1.2 to 1.4 seconds after the technician stops speaking, longer when a tool call is needed. The few sessions by a person so far agree (Results, above).
+- **First answer is slower than the one-second target.** Median 1.2 s after the person stops speaking in people's sessions (n=128), longer when a tool call is needed.
+- **The trial is tiny.** Two participants, and neither read the documents in the control half; see the notes under Results.
+- **No native-speaker testing** in Tamil or Marathi, and no valid noise-benchmark run.
 - **Retrieval is a small in-process index** (49 chunks), not Vertex AI RAG Engine, to avoid its standing cost.
 - **Not built:** feature-phone access, escalation to Google Chat, purchase requests, the supervisor agent in Gemini Enterprise.
 
@@ -180,5 +217,3 @@ Run it from the Trial page of the app.
 | `infra/` | Google Cloud setup, Cloud Run deploy, Atlas VM startup, seeding, the Atlas endpoint map |
 | `data/` | The SIMULATED plant: manuals, SOP, WhatsApp log, seed data, trial scenarios |
 | `bench/` | Latency and noise benchmark: recording script, CC0 noise, harness, report ([bench/README.md](bench/README.md)) |
-# PoochLo
-# PoochLo
