@@ -14,15 +14,16 @@ Video Link without Audio :- https://www.youtube.com/shorts/iP-Llfhuf8I
 
 ## What is proven and what is not
 
-Read this before the rest. Status as of 6 Dec 2026.
+Read this before the rest. Status as of 12 Dec 2026. The figures quoted here come from the generated [Results](#results) section.
 
 | Claim | Status |
 |---|---|
 | Voice loop, interruption (barge-in), grounded answers with citations, lockout-tagout gate, read-back before any write, camera reading, debrief to fix note | Built. Each passes a scripted end-to-end check against real Gemini and the live CMMS, and the project owner has tried it by voice, on a laptop and on a phone, and reported it working. All scripted checks use synthetic speech |
 | Work orders and part reservations go to a real CMMS, not a mock | Yes: a self-hosted Atlas CMMS on a Google Cloud VM, through its REST API |
-| Sub-second barge-in in Hindi, Tamil and Marathi under plant noise | **Not proven.** The benchmark harness is built, but has run only on text-to-speech placeholder clips. Native-speaker recordings are still needed |
-| First-time-fix improvement | **Not measured.** Tracking, the trial flow and the Results page work, but no participant has taken the trial. The only first-time-fix figure is for seeded history, which is SIMULATED |
-| Tamil and Marathi | The agent answers in both, checked with synthetic speech only. No native speaker has tested either |
+| Sub-second barge-in in Hindi, Tamil and Marathi under plant noise | **Partly shown, for Hindi and Hinglish only.** In sessions by people using the app (mostly the project team, noise not controlled), the agent's audio stopped 66 ms (median) after the person started speaking, and the server confirmed the interruption at 277 ms (median, n=42). The noise benchmark has run only on text-to-speech placeholder clips, so there is no measured result under set plant-noise levels, and none at all for Tamil or Marathi |
+| First-time-fix improvement | **Preliminary only.** Two participants took the trial: 7 of 8 decisions were right first time with PoochLo, against 3 of 8 with the manual and shift log. But both people decided the document scenarios in 5 to 11 seconds without reading the documents, so the comparison is not fair, and n=2 is far too small to show an improvement. See the notes under Results |
+| Tamil and Marathi | The agent understands and answers in both, checked with synthetic speech only (ElevenLabs and macOS voices). No native speaker has tested either |
+| First answer within one second | **Missed.** Median 1.2 s from the end of speech to the agent's first audio in people's sessions (n=128); 0.66 s of that is the model after the end-of-turn signal |
 
 The plant, its machines, documents, chat log and work-order history are fictional and labelled SIMULATED wherever they appear ([data/PROVENANCE.md](data/PROVENANCE.md)). [PROGRESS.md](PROGRESS.md) records what was built, how each part was checked, and every deviation from the build spec ([CLAUDE.md](CLAUDE.md)).
 
@@ -150,7 +151,7 @@ Languages: hinglish 78, hi 26, en 24, unknown 3.
 
 ## Trial protocol
 
-The trial compares deciding a fix with PoochLo against deciding it with the manual and the WhatsApp export open on a laptop. It has not been run yet.
+The trial compares deciding a fix with PoochLo against deciding it with the manual and the WhatsApp export open on a laptop. Two participants have taken it so far (12 Dec); their results and how the sessions ran are under [Results](#results).
 
 - **Participants:** at least 4, recorded by initials, with consent. No audio is kept.
 - **Scenarios:** 8 scripted faults ([data/trial/scenarios.json](data/trial/scenarios.json)). Each has one root-cause fix, one quick fix that does not hold, and wrong options.
