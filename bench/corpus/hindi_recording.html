@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindi recording lines</title>
+<meta name="claude:search" content="A phone-friendly list of 22 short Hindi lines to read aloud into a phone's voice recorder, in one take with pauses between lines. Twelve are maintenance questions about machines and spare parts, ten are short interruptions such as 'ruko'. Large numbered cards on a yellow and white page, with brief instructions and a consent note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16140c);--ink:light-dark(#1f1b00,#f6f1dc);--soft:light-dark(#5c5640,#c9c2a6);--card:light-dark(#fbf7e6,#221f13);--line:light-dark(#ece4c4,#38331f);--brand:#ffd600;--on-brand:#1f1b00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:var(--on-brand);padding:28px 18px 26px}
+header div,main{max-width:720px;margin:0 auto}
+h1{font-size:36px;line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;font-size:17px}
+main{padding:8px 18px 48px}
+h2{font-size:22px;margin:30px 0 10px}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin:6px 0}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px;color:var(--soft);font-size:15.5px}
+.lines{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lines li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 12px}
+.n{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:800;font-size:17px}
+.t{font-family:"Noto Sans Devanagari",Figtree,sans-serif;font-size:23px;line-height:1.4;font-weight:600;padding-top:3px}
+.short .t{font-size:25px}
+.done{margin-top:28px;border-top:2px solid var(--brand);padding-top:16px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Hindi recording lines</h1>
+<p>About 5 minutes. One recording, 22 short lines, read one after another.</p>
+</div></header>
+<main>
+<h2>How to record</h2>
+<ol class="steps">
+<li>Open your phone's voice recorder in a quiet room. Hold the phone about a hand's width from your mouth.</li>
+<li>Start recording once, and keep it running until the last line.</li>
+<li>Read the lines in order. <b>Pause for 2 seconds between lines.</b> Don't read the numbers.</li>
+<li>Speak the way you'd talk to a colleague on the shop floor: normal speed, not a reading-aloud voice.</li>
+<li>Say codes the way that comes naturally: "C two", "E forty-seven" or "E four seven" are all fine.</li>
+<li>Made a mistake? Pause, then simply say that line again and carry on. The last try is kept.</li>
+<li>Lines 13 to 22 are interruptions: say them quickly and a bit urgently, as if cutting someone off.</li>
+</ol>
+<div class="note">Your recording is only used to measure how well a voice assistant hears speech over machine noise. It is stored with your initials, not your name, is not published, and is deleted if you ask. Please say you agree when you send it.</div>
+
+<h2>Questions</h2>
+<ol class="lines" id="q"></ol>
+
+<h2>Interruptions</h2>
+<ol class="lines short" id="b"></ol>
+
+<div class="done">
+<h2>Done</h2>
+<p>Stop the recording and send the file back to the person who shared this page, with your initials and "I agree". Any format your phone saves is fine.</p>
+</div>
+</main>
+<script>
+{
+const q = [
+  'Compressor C2 पर E-47 फिर आ गया है, क्या करूँ?',
+  'E-47 fault का मतलब क्या होता है?',
+  'CNC-3 पर SP-21 alarm बार-बार आ रहा है।',
+  'Conveyor CV-L3 का belt एक तरफ़ जा रहा है।',
+  'Bearing BRG-6205 stock में है क्या?',
+  'Oil filter OF-75 store में है क्या?',
+  'Pump P4 के shaft के पास से coolant टपक रहा है।',
+  'Compressor C1 पर E-12 low oil pressure आ रहा है।',
+  'C2 के fan motor के mounting bolt कितने torque पर कसने हैं?',
+  'छोटे काम के लिए सिर्फ़ emergency stop दबाकर guard खोल सकते हैं क्या?',
+  'Conveyor CV-L3 की motor OL-2 पर trip हो रही है।',
+  'C2 पर E-47 के लिए पिछली बार क्या किया गया था?',
+];
+const b = [
+  'रुको।', 'रुको रुको, एक मिनट।', 'नहीं, पहले यह बताओ।', 'एक मिनट रुको।', 'बस, समझ गया।',
+  'रुको, bearing stock में है?', 'अरे रुको, दूसरी बात पूछनी है।', 'ठीक है, बस करो।', 'सुनो, पहले LOTO बताओ।', 'Wait, wait.',
+];
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row = (t, i) => `<li><span class="n">${i}</span><span class="t">${esc(t)}</span></li>`;
+document.getElementById('q').innerHTML = q.map((t, i) => row(t, i + 1)).join('');
+document.getElementById('b').innerHTML = b.map((t, i) => row(t, i + 13)).join('');
+}
+</script>
+</body>
+</html>
