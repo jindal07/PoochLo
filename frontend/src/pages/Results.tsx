@@ -22,6 +22,8 @@ interface Summary {
     attempts: number
     by_condition: { condition: string; attempts: number; participants: number; correct: number; accuracy: number | null; median_time_s: number | null; median_lookups: number | null }[]
     languages: { lang: string; attempts: number }[]
+    by_participant?: { participant: string; group: string; condition: string; attempts: number; correct: number; median_time_s: number | null; median_lookups: number | null }[]
+    notes?: string[]
   }
   live: { turns: number; sessions: number; ttfa: Stat; response_gap: Stat; barge_local: Stat; barge_server: Stat; languages: { lang: string; turns: number }[] }
   benchmark: { runs: { run_id: string; valid_for_language_claims: boolean; trials: number }[]; has_valid_run: boolean }
@@ -191,8 +193,48 @@ export function ResultsPage() {
                     {control && <RateBar label="Control: manual and shift log" rate={control.accuracy} detail={`${control.correct} of ${control.attempts} attempts (n=${control.attempts})`} />}
                   </ul>
                   <p className="panel__n t-body-s t-muted t-num">
-                    {trial.participants} participants · {trial.attempts} attempts
+                    {trial.participants} participants · {trial.attempts} attempts · first answers only
                   </p>
+                  {trial.by_participant && trial.by_participant.length > 0 && (
+                    <table className="table t-num">
+                      <thead>
+                        <tr>
+                          <th scope="col">Participant</th>
+                          <th scope="col">With PoochLo</th>
+                          <th scope="col">Control</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[...new Set(trial.by_participant.map((p) => p.participant))].map((who) => {
+                          const cell = (cond: string) => {
+                            const p = trial.by_participant!.find((x) => x.participant === who && x.condition === cond)
+                            return p ? `${p.correct}/${p.attempts} · ${p.median_time_s === null ? '–' : Math.round(p.median_time_s) + ' s'}` : '–'
+                          }
+                          const g = trial.by_participant!.find((x) => x.participant === who)?.group
+                          return (
+                            <tr key={who}>
+                              <th scope="row">{who} ({g})</th>
+                              <td>{cell('poochlo')}</td>
+                              <td>{cell('control')}</td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  )}
+                  {trial.notes && trial.notes.length > 0 && (
+                    <div className="notice" role="note">
+                      <Icon name="info" size={20} />
+                      <div>
+                        <b>How the sessions ran</b>
+                        <ul>
+                          {trial.notes.map((n) => (
+                            <li key={n}>{n}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                 </>
               )}
             </Panel>

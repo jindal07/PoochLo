@@ -3,7 +3,9 @@
 Each figure comes with its n. Where there is nothing measured, the value is null and n is 0, and the
 page says so instead of showing a placeholder.
 """
+import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 # Sessions that are people using the product, as opposed to test scripts and the benchmark harness.
 REAL_ORIGINS = "('app', 'trial')"
@@ -42,6 +44,16 @@ FROM (""" + FIRST_ATTEMPTS + """)
 GROUP BY condition ORDER BY condition
 """
 
+TRIAL_PARTICIPANT_SQL = """
+SELECT UPPER(TRIM(participant)) AS participant, ANY_VALUE(participant_group) AS participant_group, condition,
+       COUNT(*) AS attempts, COUNTIF(correct_first_attempt) AS correct,
+       APPROX_QUANTILES(time_to_decision_s, 2)[OFFSET(1)] AS median_time_s,
+       APPROX_QUANTILES(lookups, 2)[OFFSET(1)] AS median_lookups,
+       ANY_VALUE(language) AS language
+FROM (""" + FIRST_ATTEMPTS + """)
+GROUP BY participant, condition ORDER BY participant, condition
+"""
+
 TRIAL_LANG_SQL = """
 SELECT language, COUNT(*) AS attempts FROM (""" + FIRST_ATTEMPTS + """) WHERE condition = 'poochlo' GROUP BY language ORDER BY attempts DESC
 """
@@ -74,6 +86,14 @@ FROM `{ds}.bench_runs` GROUP BY run_id ORDER BY loaded_at DESC LIMIT 5
 """
 
 
+def _trial_notes() -> list[str]:
+    path = Path(__file__).resolve().parents[3] / "data" / "trial" / "notes.json"
+    try:
+        return list(json.loads(path.read_text()).get("notes", []))
+    except (OSError, ValueError):
+        return []
+
+
 def _i(v):
     return None if v is None else int(v)
 
@@ -82,6 +102,7 @@ async def build(store) -> dict:
     ftfr_rows = await store.query(FTFR_SQL)
     trial_rows = await store.query(TRIAL_SQL)
     trial_langs = await store.query(TRIAL_LANG_SQL)
+    per_person = await store.query(TRIAL_PARTICIPANT_SQL)
     live = (await store.query(LIVE_SQL))[0]
     langs = await store.query(LANG_SQL)
     bench = await store.query(BENCH_SQL)
@@ -110,7 +131,13 @@ async def build(store) -> dict:
         "work_orders_synced_at": max((r["synced_at"] for r in ftfr_rows), default=None) and max(r["synced_at"] for r in ftfr_rows).isoformat(timespec="seconds"),
         "ftfr": ftfr,
         "trial": {"by_condition": trial, "participants": max((t["participants"] for t in trial), default=0), "attempts": sum(t["attempts"] for t in trial),
-                  "languages": [{"lang": r["language"] or "unknown", "attempts": r["attempts"]} for r in trial_langs]},
+                  "languages": [{"lang": r["language"] or "unknown", "attempts": r["attempts"]} for r in trial_langs],
+                  "by_participant": [
+                      {"participant": r["participant"], "group": r["participant_group"], "condition": r["condition"], "attempts": r["attempts"], "correct": r["correct"],
+                       "median_time_s": None if r["median_time_s"] is None else float(r["median_time_s"]), "median_lookups": _i(r["median_lookups"]), "language": r["language"]}
+                      for r in per_person
+                  ],
+                  "notes": _trial_notes()},
         "live": {"turns": live["turns"], "sessions": live["sessions"], "ttfa": stat("ttfa"), "response_gap": stat("gap"),
                  "barge_local": stat("barge_local"), "barge_server": stat("barge_server"),
                  "languages": [{"lang": r["lang"], "turns": r["turns"]} for r in langs]},

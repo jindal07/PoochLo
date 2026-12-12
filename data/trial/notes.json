@@ -1,0 +1,8 @@
+{
+ "note": "Caveats about how trial sessions actually ran, written by hand from the session logs and shown with the trial results (README and Results page). Facts about the sessions only; no figures here, they come from BigQuery.",
+ "notes": [
+  "Both participants took the trial once each (first sitting), one in Group A and one in Group B.",
+  "In both sessions the document-only scenarios were decided in about 5 to 11 seconds after opening several documents, too fast to have read them. The control figures therefore show skimming, not what the manual and shift log are worth, and are not a fair comparison with PoochLo.",
+  "An earlier session was discarded at the owner's request because the page was restarted and the documents were not opened. Its outcome, 2 of 4 right in each condition, is recorded in PROGRESS.md (trial log)."
+ ]
+}

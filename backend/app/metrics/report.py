@@ -27,7 +27,10 @@ def render(s: dict) -> str:
         L.append(f"| {COHORT_NAMES.get(c['cohort'], c['cohort'])} | {pct(c['rate'])} | {c['first_time_fixed']} / {c['judged']} (n={c['judged']}) | {c['pending']} |")
     if not s["ftfr"]:
         L.append("| (no work orders synced) | – | – | – |")
-    L += ["", "The seeded history is designed data: its rate is a property of how it was built (`data/PROVENANCE.md`), not a finding.", ""]
+    L += ["", "The seeded history is designed data: its rate is a property of how it was built (`data/PROVENANCE.md`), not a finding."]
+    if any(c["cohort"] in ("poochlo_trial", "control_trial") for c in s["ftfr"]):
+        L += ["The trial rates follow from the participants' choices: each choice is a real work order, and a quick or wrong fix is followed by a scripted repeat failure with a simulated date. They restate the trial's decisions as first-time fix; they are not observed machine repairs."]
+    L += [""]
 
     t = s["trial"]
     L += ["### Controlled trial", ""]
@@ -40,6 +43,14 @@ def render(s: dict) -> str:
             name = "With PoochLo" if c["condition"] == "poochlo" else "Control (manual + shift log)"
             time_s = "–" if c["median_time_s"] is None else f"{c['median_time_s']:.0f} s"
             L.append(f"| {name} | {pct(c['accuracy'])} ({c['correct']}/{c['attempts']}, n={c['attempts']}) | {time_s} (n={c['attempts']}) | {c['median_lookups'] if c['median_lookups'] is not None else '–'} |")
+        L += ["", "By participant (each counted once; only first answers count):", "",
+              "| Participant | Group | Condition | Right first time | Median time | Median lookups |", "|---|---|---|---|---|---|"]
+        for p in t.get("by_participant", []):
+            name = "With PoochLo" if p["condition"] == "poochlo" else "Control (manual + shift log)"
+            time_s = "–" if p["median_time_s"] is None else f"{p['median_time_s']:.0f} s"
+            L.append(f"| {p['participant']} | {p['group']} | {name} | {p['correct']}/{p['attempts']} | {time_s} | {p['median_lookups'] if p['median_lookups'] is not None else '–'} |")
+        if t.get("notes"):
+            L += ["", "**How the sessions ran** (read before the numbers):", ""] + [f"- {n}" for n in t["notes"]]
         L += ["", f"{s['caveat']} With this few attempts, differences can easily be chance.", ""]
 
     v = s["live"]
