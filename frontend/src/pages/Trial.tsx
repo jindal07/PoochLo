@@ -107,7 +107,7 @@ export function TrialPage() {
   const [recorded, setRecorded] = useState(0)
   const seconds = useSeconds(startedAt)
   // What the voice session had already done when this scenario began, so only this scenario's lookups are counted.
-  const base = useRef({ tools: 0, turns: 0 })
+  const base = useRef({ tools: 0, turns: 0, session: '' })
 
   const scenario = scenarios[index]
 
@@ -132,7 +132,7 @@ export function TrialPage() {
 
   const startScenario = () => {
     const s = useSession.getState()
-    base.current = { tools: s.tools.length, turns: s.turns.filter((t) => t.role === 'user').length }
+    base.current = { tools: s.tools.length, turns: s.turns.filter((t) => t.role === 'user').length, session: s.sessionId }
     setDocsOpened(0)
     setChoice(null)
     setStartedAt(Date.now())
@@ -144,6 +144,8 @@ export function TrialPage() {
     setError(null)
     const s = useSession.getState()
     const voice = scenario.condition === 'poochlo'
+    // Starting a voice session clears the conversation, so a session begun during this scenario counts from zero.
+    const from = s.sessionId === base.current.session ? base.current : { tools: 0, turns: 0 }
     try {
       const res = await fetch(`${gatewayBase()}/api/trial/attempts`, {
         method: 'POST',
@@ -156,8 +158,8 @@ export function TrialPage() {
           option_id: choice,
           language,
           time_to_decision_s: (Date.now() - startedAt) / 1000,
-          lookups: voice ? Math.max(0, s.tools.length - base.current.tools) : docsOpened,
-          turns: voice ? Math.max(0, s.turns.filter((t) => t.role === 'user').length - base.current.turns) : 0,
+          lookups: voice ? Math.max(0, s.tools.length - from.tools) : docsOpened,
+          turns: voice ? Math.max(0, s.turns.filter((t) => t.role === 'user').length - from.turns) : 0,
         }),
       })
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? `The gateway answered ${res.status}`)
